@@ -1,0 +1,189 @@
+{
+ "rain": [
+  {
+   "effective": "2026-11-19T00:05:00+08:00",
+   "onset": "2026-11-19T00:05:00+08:00",
+   "expires": "2026-11-19T23:00:00+08:00",
+   "headline": "大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    },
+    {
+     "valueName": "severity_level",
+     "value": "大雨"
+    },
+    {
+     "valueName": "alert_color",
+     "value": "黃色"
+    },
+    {
+     "valueName": "website_color",
+     "value": "255,255,0"
+    }
+   ],
+   "description": "東北季風影響，今(19)日花蓮山區有局部大雨發生的機率，請注意瞬間大雨，山區請慎防坍方及落石。",
+   "area": [
+    {
+     "areaDesc": "花蓮縣秀林鄉"
+    },
+    {
+     "areaDesc": "花蓮縣萬榮鄉"
+    },
+    {
+     "areaDesc": "花蓮縣卓溪鄉"
+    }
+   ]
+  },
+  {
+   "effective": "2026-11-19T07:45:00+08:00",
+   "onset": "2026-11-19T07:45:00+08:00",
+   "expires": "2026-11-20T08:00:00+08:00",
+   "headline": "大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    },
+    {
+     "valueName": "severity_level",
+     "value": "大雨"
+    },
+    {
+     "valueName": "alert_color",
+     "value": "黃色"
+    },
+    {
+     "valueName": "website_color",
+     "value": "255,255,0"
+    }
+   ],
+   "description": "東北季風影響，今(19)日宜蘭及花蓮山區有局部大雨發生的機率，請注意瞬間大雨，山區請慎防坍方及落石。",
+   "area": [
+    {
+     "areaDesc": "宜蘭縣大同鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣南澳鄉"
+    },
+    {
+     "areaDesc": "花蓮縣秀林鄉"
+    },
+    {
+     "areaDesc": "花蓮縣萬榮鄉"
+    },
+    {
+     "areaDesc": "花蓮縣卓溪鄉"
+    }
+   ]
+  },
+  {
+   "effective": "2026-11-19T13:25:00+08:00",
+   "onset": "2026-11-19T13:26:00+08:00",
+   "expires": "2026-11-19T13:38:14+08:00",
+   "headline": "解除大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    }
+   ],
+   "description": "由於降雨趨於緩和，發生大雨的機率降低，故解除大雨特報。",
+   "area": [
+    {
+     "areaDesc": "宜蘭縣"
+    },
+    {
+     "areaDesc": "花蓮縣"
+    }
+   ]
+  },
+  {
+   "effective": "2026-11-24T16:20:00+08:00",
+   "onset": "2026-11-24T16:24:00+08:00",
+   "expires": "2026-11-24T23:00:00+08:00",
+   "headline": "大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    },
+    {
+     "valueName": "severity_level",
+     "value": "大雨"
+    },
+    {
+     "valueName": "alert_color",
+     "value": "黃色"
+    },
+    {
+     "valueName": "website_color",
+     "value": "255,255,0"
+    }
+   ],
+   "description": "東北季風影響，今(24)日基隆北海岸及大臺北山區有局部大雨發生的機率，請注意。",
+   "area": []
+  },
+  {
+   "effective": "2026-11-24T22:25:00+08:00",
+   "onset": "2026-11-24T22:25:00+08:00",
+   "expires": "2026-11-25T05:00:00+08:00",
+   "headline": "大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    },
+    {
+     "valueName": "severity_level",
+     "value": "大雨"
+    },
+    {
+     "valueName": "alert_color",
+     "value": "黃色"
+    },
+    {
+     "valueName": "website_color",
+     "value": "255,255,0"
+    }
+   ],
+   "description": "東北季風影響，今(24日)晚至明(25)日基隆北海岸有局部大雨發生的機率，請注意。",
+   "area": []
+  },
+  {
+   "effective": "2026-11-25T03:50:00+08:00",
+   "onset": "2026-11-25T03:54:00+08:00",
+   "expires": "2026-11-25T04:05:53+08:00",
+   "headline": "解除大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    }
+   ],
+   "description": "由於降雨趨於緩和，發生大雨的機率降低，故解除大雨特報。",
+   "area": [
+    {
+     "areaDesc": "宜蘭縣"
+    },
+    {
+     "areaDesc": "花蓮縣"
+    }
+   ]
+  }
+ ],
+ "typhoon": []
+}

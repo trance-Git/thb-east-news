@@ -1,0 +1,45 @@
+# 氣象署大雨特報／颱風警報歷史
+# 中繼電腦每次推 data/cwa.json（氣象署只留最新一報），這裡把每一報累積到 data/cwa-history.json，
+# 東分局資訊整合平台用它判斷「機房特別巡查」：哪個縣真的發布過、什麼時候解除，不必靠各台瀏覽器自己記。
+name: 氣象署特報歷史
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/cwa.json', 'crawler/cwa_history.py', '.github/workflows/cwa-history.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cwa-history
+  cancel-in-progress: false
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 累積特報歷史
+        env:
+          TZ: Asia/Taipei
+        run: python3 crawler/cwa_history.py
+
+      - name: 有變動才提交
+        run: |
+          git add data/cwa-history.json
+          if git diff --cached --quiet; then
+            echo "沒有變動"
+            exit 0
+          fi
+          git config user.name "cwa-history"
+          git config user.email "cwa-history@users.noreply.github.com"
+          git commit -m "氣象署特報歷史 $(TZ=Asia/Taipei date '+%m/%d %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
