@@ -1,5 +1,5 @@
 # 東分局新聞稿排程爬取（取代 Zeabur 上的 n8n newthb + Browserless）
-# 每 30 分鐘（7 分、37 分）用 runner 內建的 Chrome 爬一次，內容有變才提交 data/news.json。
+# 每 30 分鐘（7 分、37 分）用 runner 內建的 Chrome 爬一次；辦公室中繼電腦另外每 10 分鐘觸發一次。每次都提交 data/news.json（含 checkedAt 檢查時間）。
 # 東分局資訊整合平台直接讀 raw.githubusercontent.com 上的這個檔，不經過 Netlify（Netlify 每次部署都扣點數）。
 # 想立刻跑一次：Actions → 東分局新聞稿 → Run workflow
 name: 東分局新聞稿
@@ -42,7 +42,7 @@ jobs:
           TZ: Asia/Taipei
         run: node crawler/crawl-news.mjs
 
-      - name: 有變動才提交
+      - name: 提交（內容沒變也會更新 checkedAt）
         run: |
           git add data/news.json
           if git diff --cached --quiet; then

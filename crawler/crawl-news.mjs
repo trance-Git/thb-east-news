@@ -97,14 +97,12 @@ if (!items.length) {
   process.exit(1);
 }
 
-// 內容沒變就不改檔：git 不必每 30 分鐘提交一次、Netlify 也不必每次重新部署。
-// 所以 changedAt 是「內容最後變動的時間」，不是爬蟲最後執行的時間；爬蟲是否在跑看 GitHub Actions 紀錄。
+// 每次成功爬完都寫檔：checkedAt 是「最後一次成功檢查官網的時間」，平台靠它顯示「官網最後檢查」並在太久沒檢查時示警。
+// changedAt 是「內容最後變動的時間」，內容沒變就沿用上一版的值。
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
 const same = prev && JSON.stringify(prev.items) === JSON.stringify(items);
-if (same) {
-  console.log('內容與上一版相同（' + items.length + ' 則），不更新');
-} else {
-  mkdirSync(new URL('../data/', import.meta.url), {recursive: true});
-  writeFileSync(OUT, JSON.stringify({changedAt: new Date().toISOString(), items}, null, 1));
-  console.log('已更新 news.json：' + items.length + ' 則');
-}
+const now = new Date().toISOString();
+mkdirSync(new URL('../data/', import.meta.url), {recursive: true});
+writeFileSync(OUT, JSON.stringify({checkedAt: now, changedAt: same && prev.changedAt ? prev.changedAt : now, items}, null, 1));
+console.log(same ? '內容與上一版相同（' + items.length + ' 則），只更新檢查時間'
+                 : '已更新 news.json：' + items.length + ' 則');
