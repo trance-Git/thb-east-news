@@ -150,6 +150,29 @@
      "areaDesc": "花蓮縣卓溪鄉"
     }
    ]
+  },
+  {
+   "effective": "2026-12-08T03:50:00+08:00",
+   "onset": "2026-12-08T03:52:00+08:00",
+   "expires": "2026-12-08T04:03:49+08:00",
+   "headline": "解除大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    }
+   ],
+   "description": "由於降雨趨於緩和，發生大雨的機率降低，故解除大雨特報。",
+   "area": [
+    {
+     "areaDesc": "宜蘭縣"
+    },
+    {
+     "areaDesc": "花蓮縣"
+    }
+   ]
   }
  ],
  "typhoon": []
