@@ -41,9 +41,22 @@ const page = await browser.newPage();
 await page.setExtraHTTPHeaders({'Accept-Language': 'zh-TW,zh;q=0.9'});
 
 /** 開頁並等到 Incapsula 驗證跑完、真正的表格出現 */
+// 官網偶爾回應慢或驗證頁卡住，單頁逾時就整次失敗太可惜：同一頁最多試 3 次，中間停幾秒
 async function open(url, selector){
-  await page.goto(url, {waitUntil: 'domcontentloaded', timeout: 45000});
-  await page.waitForSelector(selector, {timeout: 30000});
+  let lastErr;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      await page.goto(url, {waitUntil: 'domcontentloaded', timeout: 45000});
+      await page.waitForSelector(selector, {timeout: 30000});
+      return;
+    } catch (e) {
+      lastErr = e;
+      console.log('第 ' + attempt + ' 次開頁失敗（' + String(e.message).split('
+')[0] + '）：' + url);
+      if (attempt < 3) await new Promise(r => setTimeout(r, attempt * 5000));
+    }
+  }
+  throw lastErr;
 }
 
 const cutoff = new Date(); cutoff.setHours(0, 0, 0, 0); cutoff.setDate(cutoff.getDate() - KEEP_DAYS);
@@ -87,13 +100,19 @@ try {
     if (rows.length < 10) keepGoing = false;
     pageNum++;
   }
+} catch (e) {
+  // ::error:: 會變成 Actions 的註記，不必登入看完整紀錄也查得到失敗原因
+  console.log('::error::爬取失敗：' + String(e.message).split('
+')[0]);
+  process.exitCode = 1;
 } finally {
   await browser.close();
 }
+if (process.exitCode) process.exit(1);
 
 // 一筆都沒抓到多半是網站擋掉或改版：保留上一次的檔案，讓平台繼續顯示舊資料，並以失敗結束讓 Actions 亮紅燈
 if (!items.length) {
-  console.error('沒有抓到任何新聞稿（可能被防爬蟲擋下或網站改版），保留上一版 news.json');
+  console.log('::error::沒有抓到任何新聞稿（可能被防爬蟲擋下或網站改版），保留上一版 news.json');
   process.exit(1);
 }
 

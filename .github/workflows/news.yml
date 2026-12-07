@@ -24,7 +24,7 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -40,7 +40,8 @@ jobs:
         env:
           CHROME_PATH: /usr/bin/google-chrome
           TZ: Asia/Taipei
-        run: node crawler/crawl-news.mjs
+        # 失敗就等 30 秒整個重跑一次；兩次都失敗才亮紅燈、寄通知信
+        run: node crawler/crawl-news.mjs || (echo "第一次失敗，30 秒後重試" && sleep 30 && node crawler/crawl-news.mjs)
 
       - name: 提交（內容沒變也會更新 checkedAt）
         run: |
