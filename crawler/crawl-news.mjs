@@ -51,8 +51,7 @@ async function open(url, selector){
       return;
     } catch (e) {
       lastErr = e;
-      console.log('第 ' + attempt + ' 次開頁失敗（' + String(e.message).split('
-')[0] + '）：' + url);
+      console.log('第 ' + attempt + ' 次開頁失敗（' + String(e.message).split(String.fromCharCode(10))[0] + '）：' + url);
       if (attempt < 3) await new Promise(r => setTimeout(r, attempt * 5000));
     }
   }
@@ -102,8 +101,7 @@ try {
   }
 } catch (e) {
   // ::error:: 會變成 Actions 的註記，不必登入看完整紀錄也查得到失敗原因
-  console.log('::error::爬取失敗：' + String(e.message).split('
-')[0]);
+  console.log('::error::爬取失敗：' + String(e.message).split(String.fromCharCode(10))[0]);
   process.exitCode = 1;
 } finally {
   await browser.close();
