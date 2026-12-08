@@ -26,7 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # 抓 main 最新版而不是觸發當下的 commit：排在佇列裡等的那次才不會拿到舊的 news.json
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -44,14 +47,28 @@ jobs:
         run: node crawler/crawl-news.mjs || (echo "第一次失敗，30 秒後重試" && sleep 30 && node crawler/crawl-news.mjs)
 
       - name: 提交（內容沒變也會更新 checkedAt）
+        # 中繼電腦的手動觸發和排程偶爾同一分鐘開跑，後跑的那次 push 前 main 已被前一次改了 news.json，
+        # 以前用 git pull --rebase 會在 checkedAt 那行衝突而失敗（12/7 22:12 的失敗信）。
+        # 改成：先把這次爬好的檔案留下，重設到最新的 origin/main 再放回去提交；push 被拒就整個再做一次。
         run: |
-          git add data/news.json
-          if git diff --cached --quiet; then
-            echo "沒有變動"
-            exit 0
-          fi
+          cp data/news.json /tmp/news.json
           git config user.name "news-crawler"
           git config user.email "news-crawler@users.noreply.github.com"
-          git commit -m "更新新聞稿 $(TZ=Asia/Taipei date '+%m/%d %H:%M')"
-          git pull --rebase origin main
-          git push
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset -q --hard origin/main
+            cp /tmp/news.json data/news.json
+            git add data/news.json
+            if git diff --cached --quiet; then
+              echo "沒有變動"
+              exit 0
+            fi
+            git commit -q -m "更新新聞稿 $(TZ=Asia/Taipei date '+%m/%d %H:%M')"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push 被拒（第 $attempt 次），重新以最新 main 為基底再試"
+            sleep 5
+          done
+          echo "::error::提交 news.json 失敗：連續 3 次 push 都被拒"
+          exit 1
