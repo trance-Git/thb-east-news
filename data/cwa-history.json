@@ -150,6 +150,34 @@
    ],
    "description": "東北季風影響，今(10)日基隆北海岸有局部大雨發生的機率，請注意。",
    "area": []
+  },
+  {
+   "effective": "2026-12-10T11:05:00+08:00",
+   "onset": "2026-12-10T11:05:00+08:00",
+   "expires": "2026-12-11T00:00:00+08:00",
+   "headline": "大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    },
+    {
+     "valueName": "severity_level",
+     "value": "大雨"
+    },
+    {
+     "valueName": "alert_color",
+     "value": "黃色"
+    },
+    {
+     "valueName": "website_color",
+     "value": "255,255,0"
+    }
+   ],
+   "description": "東北季風影響及華南雲雨區東移，今(10)日基隆北海岸有局部大雨發生的機率，請注意。",
+   "area": []
   }
  ],
  "typhoon": []
