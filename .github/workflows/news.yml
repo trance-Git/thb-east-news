@@ -43,8 +43,21 @@ jobs:
         env:
           CHROME_PATH: /usr/bin/google-chrome
           TZ: Asia/Taipei
-        # 失敗就等 30 秒整個重跑一次；兩次都失敗才亮紅燈、寄通知信
-        run: node crawler/crawl-news.mjs || (echo "第一次失敗，30 秒後重試" && sleep 30 && node crawler/crawl-news.mjs)
+        # 失敗就等 30 秒整個重跑一次。兩次都失敗時，看 news.json 的 checkedAt（上次成功檢查官網的時間）：
+        # 30 分鐘內成功過 → 只留警告、不亮紅燈（官網偶爾幾分鐘沒回應，下一輪就好，不必寄信，例 12/9 18:50）；
+        # 超過 30 分鐘都沒成功 → 才亮紅燈、寄通知信。
+        run: |
+          node crawler/crawl-news.mjs && exit 0
+          echo "第一次失敗，30 秒後重試"
+          sleep 30
+          node crawler/crawl-news.mjs && exit 0
+          AGE=$(node -e "try{const t=Date.parse(JSON.parse(require('fs').readFileSync('data/news.json','utf8')).checkedAt);console.log(t?Math.floor((Date.now()-t)/60000):99999)}catch(e){console.log(99999)}")
+          if [ "$AGE" -le 30 ]; then
+            echo "::warning::這次爬取失敗，但 $AGE 分鐘前才成功檢查過官網，視為暫時性問題，不寄通知"
+            exit 0
+          fi
+          echo "::error::已連續 $AGE 分鐘沒有成功檢查官網"
+          exit 1
 
       - name: 提交（內容沒變也會更新 checkedAt）
         # 中繼電腦的手動觸發和排程偶爾同一分鐘開跑，後跑的那次 push 前 main 已被前一次改了 news.json，
