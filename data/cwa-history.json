@@ -465,6 +465,71 @@
      "areaDesc": "花蓮縣"
     }
    ]
+  },
+  {
+   "effective": "2026-12-12T07:30:00+08:00",
+   "onset": "2026-12-12T07:32:00+08:00",
+   "expires": "2026-12-12T23:00:00+08:00",
+   "headline": "大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    },
+    {
+     "valueName": "severity_level",
+     "value": "大雨"
+    },
+    {
+     "valueName": "alert_color",
+     "value": "黃色"
+    },
+    {
+     "valueName": "website_color",
+     "value": "255,255,0"
+    }
+   ],
+   "description": "東北季風影響，今(12)日宜蘭地區有局部大雨發生的機率，請注意瞬間大雨。",
+   "area": [
+    {
+     "areaDesc": "宜蘭縣大同鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣南澳鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣宜蘭市"
+    },
+    {
+     "areaDesc": "宜蘭縣羅東鎮"
+    },
+    {
+     "areaDesc": "宜蘭縣蘇澳鎮"
+    },
+    {
+     "areaDesc": "宜蘭縣頭城鎮"
+    },
+    {
+     "areaDesc": "宜蘭縣礁溪鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣壯圍鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣員山鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣冬山鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣五結鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣三星鄉"
+    }
+   ]
   }
  ],
  "typhoon": []
