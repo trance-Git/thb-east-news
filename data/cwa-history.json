@@ -823,6 +823,34 @@
    ],
    "description": "東北季風影響，今(17日)晚至明(18日)晨基隆北海岸、新北地區(汐止)及臺北山區有局部大雨發生的機率，山區請注意坍方及落石。",
    "area": []
+  },
+  {
+   "effective": "2026-12-18T03:50:00+08:00",
+   "onset": "2026-12-18T03:51:00+08:00",
+   "expires": "2026-12-18T11:00:00+08:00",
+   "headline": "大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    },
+    {
+     "valueName": "severity_level",
+     "value": "大雨"
+    },
+    {
+     "valueName": "alert_color",
+     "value": "黃色"
+    },
+    {
+     "valueName": "website_color",
+     "value": "255,255,0"
+    }
+   ],
+   "description": "東北季風影響，今(18)日基隆北海岸及臺北山區有局部大雨發生的機率，山區請注意坍方及落石。",
+   "area": []
   }
  ],
  "typhoon": []
