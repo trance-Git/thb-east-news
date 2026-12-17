@@ -739,6 +739,34 @@
    ],
    "description": "東北季風影響，今(17)日基隆北海岸有局部大雨發生的機率，請注意坍方及落石。",
    "area": []
+  },
+  {
+   "effective": "2026-12-17T11:25:00+08:00",
+   "onset": "2026-12-17T11:29:00+08:00",
+   "expires": "2026-12-17T23:00:00+08:00",
+   "headline": "大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    },
+    {
+     "valueName": "severity_level",
+     "value": "大雨"
+    },
+    {
+     "valueName": "alert_color",
+     "value": "黃色"
+    },
+    {
+     "valueName": "website_color",
+     "value": "255,255,0"
+    }
+   ],
+   "description": "東北季風影響，今(17)日基隆北海岸有局部大雨發生的機率，請注意坍方及落石。",
+   "area": []
   }
  ],
  "typhoon": []
