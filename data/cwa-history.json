@@ -1287,6 +1287,80 @@
      "areaDesc": "花蓮縣卓溪鄉"
     }
    ]
+  },
+  {
+   "effective": "2026-12-20T11:40:00+08:00",
+   "onset": "2026-12-20T11:44:00+08:00",
+   "expires": "2026-12-20T23:00:00+08:00",
+   "headline": "大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    },
+    {
+     "valueName": "severity_level",
+     "value": "大雨"
+    },
+    {
+     "valueName": "alert_color",
+     "value": "黃色"
+    },
+    {
+     "valueName": "website_color",
+     "value": "255,255,0"
+    }
+   ],
+   "description": "東北季風影響，今(20)日北部地區、臺中及南投山區、宜蘭(頭城)及花蓮山區(秀林)有局部大雨發生的機率，請注意瞬間大雨，山區請留意坍方、落石及溪水暴漲。",
+   "area": [
+    {
+     "areaDesc": "宜蘭縣大同鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣南澳鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣宜蘭市"
+    },
+    {
+     "areaDesc": "宜蘭縣羅東鎮"
+    },
+    {
+     "areaDesc": "宜蘭縣蘇澳鎮"
+    },
+    {
+     "areaDesc": "宜蘭縣頭城鎮"
+    },
+    {
+     "areaDesc": "宜蘭縣礁溪鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣壯圍鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣員山鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣冬山鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣五結鄉"
+    },
+    {
+     "areaDesc": "宜蘭縣三星鄉"
+    },
+    {
+     "areaDesc": "花蓮縣秀林鄉"
+    },
+    {
+     "areaDesc": "花蓮縣萬榮鄉"
+    },
+    {
+     "areaDesc": "花蓮縣卓溪鄉"
+    }
+   ]
   }
  ],
  "typhoon": []
