@@ -1261,6 +1261,34 @@
      "areaDesc": "花蓮縣"
     }
    ]
+  },
+  {
+   "effective": "2026-12-24T03:05:00+08:00",
+   "onset": "2026-12-24T03:07:00+08:00",
+   "expires": "2026-12-24T11:00:00+08:00",
+   "headline": "大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    },
+    {
+     "valueName": "severity_level",
+     "value": "大雨"
+    },
+    {
+     "valueName": "alert_color",
+     "value": "黃色"
+    },
+    {
+     "valueName": "website_color",
+     "value": "255,255,0"
+    }
+   ],
+   "description": "水氣偏多，今(24)日蘭嶼有局部大雨發生的機率，請注意。",
+   "area": []
   }
  ],
  "typhoon": []
