@@ -1007,6 +1007,44 @@
      "areaDesc": "花蓮縣卓溪鄉"
     }
    ]
+  },
+  {
+   "effective": "2026-12-26T04:40:00+08:00",
+   "onset": "2026-12-26T04:41:00+08:00",
+   "expires": "2026-12-26T11:00:00+08:00",
+   "headline": "大雨特報",
+   "event": "降雨",
+   "msgType": "",
+   "parameter": [
+    {
+     "valueName": "alert_title",
+     "value": "大雨特報"
+    },
+    {
+     "valueName": "severity_level",
+     "value": "大雨"
+    },
+    {
+     "valueName": "alert_color",
+     "value": "黃色"
+    },
+    {
+     "valueName": "website_color",
+     "value": "255,255,0"
+    }
+   ],
+   "description": "東北季風影響，今(26)日北海岸、臺北山區及花蓮山區有局部大雨發生的機率，請慎防坍方及落石。",
+   "area": [
+    {
+     "areaDesc": "花蓮縣秀林鄉"
+    },
+    {
+     "areaDesc": "花蓮縣萬榮鄉"
+    },
+    {
+     "areaDesc": "花蓮縣卓溪鄉"
+    }
+   ]
   }
  ],
  "typhoon": []
